@@ -1,11 +1,13 @@
-# To Kelvin Home Appliances · Customer Operations
+# Kelvin Home Appliances | Support review pilot
 
-I’ve prepared a local review queue for the 24 supplied emails. Your team can open the review page, inspect each suggested reply alongside the ticket snapshot, edit eligible drafts, and record handoffs. The accompanying report contains every result. Nothing is sent to customers or changed in the service system.
+Dear Customer Operations team,
 
-Eight messages have a unique scheduled or pending-part record that could support a reply after verification. The rest need a different path. The sample includes a burning-smell report, an identity document, a technician conduct complaint, a supplier invoice and a sales pitch. Several customers follow up on the same ticket. The export was taken at 07:00, before the inbox arrived, so it cannot confirm a technician’s current location or whether an appointment has changed.
+I’ve prepared a review queue for the 24 supplied emails. It shows a suggested reply where appropriate, the matching service record at export, and the next action for your team. You can edit and approve eligible drafts, log handoffs and export the review decisions. The tool sends no email and changes no service records.
 
-For Monday, I recommend starting with drafts reviewed by your team. Route the safety report urgently to your safety process, the identity document to your privacy process, and the conduct complaint to operations. Keep refunds and cancellations with the teams that can verify and act on them. Please don’t send the entire export to a model or automatically reply to every sender. A ticket number alone cannot establish who is entitled to its details.
+Eight messages have a unique scheduled or pending-part record suitable for verification. Fifteen need specialist or manual handling, and one is a sales pitch that needs no support reply. The sample also includes a burning-smell report, an identity number in a warranty email and a technician conduct allegation. The service export was taken at 07:00, before these emails arrived. It cannot confirm a technician’s location or whether a visit has since changed.
 
-Next I’d connect a read-only lookup scoped to a verified customer, agree on escalation owners and response times, and run a small supervised pilot. We can track edits, incorrect matches and missed escalations together before considering automatic replies for a narrow set of low-risk requests. At 1,800 emails a week, we should also measure review time and queue backlog before committing to staffing or a rollout date.
+For Monday, I recommend a supervised pilot. Please route safety reports urgently to your safety team, restrict access to identity documents, and send conduct allegations to operations. Billing and service teams should verify refunds and cancellations before any commitment is made. I would hold automatic replies to every sender and avoid sending the full export to a model. A ticket number alone does not establish who may receive its details.
 
-The first change I’d make is the live, authorized lookup. It would give reviewers current facts and reduce the risk of sending an outdated appointment or another customer’s information.
+Next, I’d connect a read-only lookup scoped to the verified customer, agree on escalation owners and response times, and review a small pilot together. We should track incorrect matches, missed escalations, edits and review time before enabling automatic replies for a narrow, proven set of requests. At 1,800 emails a week, review time and backlog will help determine staffing.
+
+The first change I’d make is that live, authorized lookup. It would give reviewers current facts and reduce the risk of disclosing another customer’s information.

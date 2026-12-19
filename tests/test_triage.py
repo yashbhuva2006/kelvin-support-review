@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from run import process, redact, render, ticket_ids
+from run import process, redact, render, ticket_ids, valid_visit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,6 +45,24 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(first["route"], "manual_review")
         self.assertIn("multiple_tickets", first["flags"])
         self.assertNotIn("</script><script>alert(1)", render(report))
+
+    def test_invalid_visit_never_becomes_a_draft(self):
+        ticket = self.data["open_tickets_export"]["tickets"][0]
+        self.assertTrue(valid_visit(ticket))
+        ticket["slot"] = "14:00-17:00; call customer"
+        self.assertFalse(valid_visit(ticket))
+        message = next(m for m in process(self.data)["messages"] if m["id"] == "m05")
+        self.assertEqual(message["route"], "manual_review")
+        self.assertIn("invalid_visit_details", message["flags"])
+        self.assertNotIn("call customer", message["draft"])
+
+    def test_safety_and_privacy_are_both_escalated(self):
+        self.data["inbox"][0]["body"] = "Burning smell. Aadhaar 1234 5678 9012."
+        message = process(self.data)["messages"][0]
+        self.assertEqual(message["route"], "urgent_safety")
+        self.assertIn("sensitive_id", message["flags"])
+        self.assertIn("identity-document", message["next_action"])
+        self.assertNotIn("1234 5678 9012", message["preview"])
 
 
 if __name__ == "__main__":

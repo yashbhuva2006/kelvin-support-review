@@ -19,6 +19,9 @@
         "visit_date": "2026-12-11",
         "slot": "10:00-13:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-11 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -32,6 +35,9 @@
       "route": "billing_review",
       "flags": [],
       "snapshot": null,
+      "route_label": "Billing review",
+      "priority": "standard",
+      "next_action": "Verify the return and payment status in the billing system.",
       "draft": "Thank you for following up on your refund. Our billing team will check the return and payment status.",
       "review_required": true
     },
@@ -56,6 +62,9 @@
         "visit_date": "2026-12-04",
         "slot": "10:00-13:00"
       },
+      "route_label": "Priority follow-up",
+      "priority": "high",
+      "next_action": "Review the conversation and service history. Assign an owner for the follow-up.",
       "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
       "review_required": true
     },
@@ -77,6 +86,9 @@
         "visit_date": null,
         "slot": null
       },
+      "route_label": "Service operations",
+      "priority": "standard",
+      "next_action": "Check the live service record and resolve the requested action before confirming it.",
       "draft": "We are sorry for the wait. Our team will check technician availability and follow up.",
       "review_required": true
     },
@@ -98,6 +110,9 @@
         "visit_date": "2026-12-12",
         "slot": "14:00-17:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-12 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -111,6 +126,9 @@
       "route": "finance",
       "flags": [],
       "snapshot": null,
+      "route_label": "Finance",
+      "priority": "standard",
+      "next_action": "Refer the supplier invoice to accounts payable.",
       "draft": null,
       "review_required": true
     },
@@ -134,6 +152,9 @@
         "visit_date": "2026-12-11",
         "slot": "10:00-13:00"
       },
+      "route_label": "Priority follow-up",
+      "priority": "high",
+      "next_action": "Review the conversation and service history. Assign an owner for the follow-up.",
       "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
       "review_required": true
     },
@@ -157,7 +178,10 @@
         "visit_date": null,
         "slot": null
       },
-      "draft": "Thank you for contacting us. Our team will review your warranty request. Please avoid sending identity documents by email.",
+      "route_label": "Privacy review",
+      "priority": "high",
+      "next_action": "Restrict access to the message and follow the approved identity-document process.",
+      "draft": "Thank you for contacting us. Our team will review your request. Please avoid sending identity documents by email.",
       "review_required": true
     },
     {
@@ -178,6 +202,9 @@
         "visit_date": "2026-12-15",
         "slot": "10:00-13:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-15 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -199,6 +226,9 @@
         "visit_date": null,
         "slot": null
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record shows that a part is pending. Our team will check the latest update.",
       "review_required": true
     },
@@ -214,7 +244,10 @@
         "safety"
       ],
       "snapshot": null,
-      "draft": "Please keep the appliance unplugged and do not use it. Our safety team needs to review this before any further use.",
+      "route_label": "Urgent safety",
+      "priority": "urgent",
+      "next_action": "Refer immediately to the product safety team. Confirm the customer receives approved safety guidance.",
+      "draft": "Please stop using the appliance. If it is safe to do so, unplug it and keep it unplugged until our safety team has reviewed it.",
       "review_required": true
     },
     {
@@ -235,6 +268,9 @@
         "visit_date": "2026-12-12",
         "slot": "10:00-13:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-12 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -256,6 +292,9 @@
         "visit_date": "2026-12-12",
         "slot": "14:00-17:00"
       },
+      "route_label": "Service operations",
+      "priority": "standard",
+      "next_action": "Check the live service record and resolve the requested action before confirming it.",
       "draft": "We have received your cancellation request. Our team will check the service record before confirming any change.",
       "review_required": true
     },
@@ -269,6 +308,9 @@
       "route": "manual_review",
       "flags": [],
       "snapshot": null,
+      "route_label": "Manual review",
+      "priority": "standard",
+      "next_action": "Check the request and any missing or ambiguous references before replying.",
       "draft": "Thank you for your message. Our team will review the request and check the details.",
       "review_required": true
     },
@@ -293,6 +335,9 @@
         "visit_date": "2026-12-11",
         "slot": "10:00-13:00"
       },
+      "route_label": "Priority follow-up",
+      "priority": "high",
+      "next_action": "Review the conversation and service history. Assign an owner for the follow-up.",
       "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
       "review_required": true
     },
@@ -306,6 +351,9 @@
       "route": "no_support_reply",
       "flags": [],
       "snapshot": null,
+      "route_label": "No support reply",
+      "priority": "low",
+      "next_action": "Log the sales pitch as outside the support queue.",
       "draft": null,
       "review_required": true
     },
@@ -327,6 +375,9 @@
         "visit_date": "2026-12-12",
         "slot": "14:00-17:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-12 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -340,6 +391,9 @@
       "route": "billing_review",
       "flags": [],
       "snapshot": null,
+      "route_label": "Billing review",
+      "priority": "standard",
+      "next_action": "Verify the return and payment status in the billing system.",
       "draft": "Thank you for following up on your refund. Our billing team will check the return and payment status.",
       "review_required": true
     },
@@ -361,6 +415,9 @@
         "visit_date": "2026-12-13",
         "slot": "10:00-13:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-13 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     },
@@ -385,6 +442,9 @@
         "visit_date": "2026-12-10",
         "slot": "10:00-13:00"
       },
+      "route_label": "Conduct escalation",
+      "priority": "high",
+      "next_action": "Refer the allegation to the operations owner for investigation.",
       "draft": "Thank you for reporting this. We take your concern seriously and will refer it to our operations team for review.",
       "review_required": true
     },
@@ -402,6 +462,9 @@
         "ticket_not_found"
       ],
       "snapshot": null,
+      "route_label": "Manual review",
+      "priority": "standard",
+      "next_action": "Check the request and any missing or ambiguous references before replying.",
       "draft": "Thank you for your message. Our team will review the request and check the details.",
       "review_required": true
     },
@@ -425,6 +488,9 @@
         "visit_date": "2026-12-12",
         "slot": "10:00-13:00"
       },
+      "route_label": "Priority follow-up",
+      "priority": "high",
+      "next_action": "Review the conversation and service history. Assign an owner for the follow-up.",
       "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
       "review_required": true
     },
@@ -438,6 +504,9 @@
       "route": "manual_review",
       "flags": [],
       "snapshot": null,
+      "route_label": "Manual review",
+      "priority": "standard",
+      "next_action": "Check the request and any missing or ambiguous references before replying.",
       "draft": "Thank you for your installation inquiry. Our team will check the booking options for your appliance.",
       "review_required": true
     },
@@ -459,6 +528,9 @@
         "visit_date": "2026-12-14",
         "slot": "14:00-17:00"
       },
+      "route_label": "Verify & review",
+      "priority": "standard",
+      "next_action": "Verify the customer and check the live service record before approving the draft.",
       "draft": "The available record lists a visit on 2026-12-14 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
       "review_required": true
     }

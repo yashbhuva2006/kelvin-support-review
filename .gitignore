@@ -3,3 +3,4 @@ __pycache__/
 client-inbox.json
 .env
 .env.*
+dist/
