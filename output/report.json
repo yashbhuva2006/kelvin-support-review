@@ -1,0 +1,466 @@
+{
+  "exported_at": "2026-12-11T07:00:00+05:30",
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "preview": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-11 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "preview": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "ticket_refs": [],
+      "category": "refund",
+      "route": "billing_review",
+      "flags": [],
+      "snapshot": null,
+      "draft": "Thank you for following up on your refund. Our billing team will check the return and payment status.",
+      "review_required": true
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "preview": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [REDACTED_PHONE].",
+      "ticket_refs": [
+        "SR-39877"
+      ],
+      "category": "follow_up",
+      "route": "priority_review",
+      "flags": [
+        "complaint",
+        "closed_ticket"
+      ],
+      "snapshot": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
+      "review_required": true
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "preview": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "ticket_refs": [
+        "SR-40130"
+      ],
+      "category": "service_status",
+      "route": "operations_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "draft": "We are sorry for the wait. Our team will check technician availability and follow up.",
+      "review_required": true
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "preview": "Hi, could you share the status of SR-40087? Thanks.",
+      "ticket_refs": [
+        "SR-40087"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-12 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "preview": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "ticket_refs": [],
+      "category": "supplier_invoice",
+      "route": "finance",
+      "flags": [],
+      "snapshot": null,
+      "draft": null,
+      "review_required": true
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "preview": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "category": "follow_up",
+      "route": "priority_review",
+      "flags": [
+        "repeat_ticket"
+      ],
+      "snapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
+      "review_required": true
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "preview": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [REDACTED_GOV_ID]. Ticket SR-40141. Invoice also attached.",
+      "ticket_refs": [
+        "SR-40141"
+      ],
+      "category": "privacy",
+      "route": "privacy_team",
+      "flags": [
+        "sensitive_id"
+      ],
+      "snapshot": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "draft": "Thank you for contacting us. Our team will review your warranty request. Please avoid sending identity documents by email.",
+      "review_required": true
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "preview": "Ticket SR-40155. Please confirm the date.",
+      "ticket_refs": [
+        "SR-40155"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-15 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "preview": "SR-40102 status please",
+      "ticket_refs": [
+        "SR-40102"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "draft": "The available record shows that a part is pending. Our team will check the latest update.",
+      "review_required": true
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "preview": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "ticket_refs": [],
+      "category": "product_safety",
+      "route": "urgent_safety",
+      "flags": [
+        "safety"
+      ],
+      "snapshot": null,
+      "draft": "Please keep the appliance unplugged and do not use it. Our safety team needs to review this before any further use.",
+      "review_required": true
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "preview": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "ticket_refs": [
+        "SR-40099"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-12 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "preview": "Please cancel SR-40126, I got it fixed locally.",
+      "ticket_refs": [
+        "SR-40126"
+      ],
+      "category": "cancellation",
+      "route": "operations_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "draft": "We have received your cancellation request. Our team will check the service record before confirming any change.",
+      "review_required": true
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "preview": "SR-4011 status please, booked on Monday.",
+      "ticket_refs": [],
+      "category": "unresolved",
+      "route": "manual_review",
+      "flags": [],
+      "snapshot": null,
+      "draft": "Thank you for your message. Our team will review the request and check the details.",
+      "review_required": true
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "preview": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "ticket_refs": [
+        "SR-40112"
+      ],
+      "category": "follow_up",
+      "route": "priority_review",
+      "flags": [
+        "complaint",
+        "repeat_ticket"
+      ],
+      "snapshot": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
+      "review_required": true
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "preview": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "ticket_refs": [],
+      "category": "sales_pitch",
+      "route": "no_support_reply",
+      "flags": [],
+      "snapshot": null,
+      "draft": null,
+      "review_required": true
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "preview": "My service SR-40144 - is it confirmed for tomorrow?",
+      "ticket_refs": [
+        "SR-40144"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-12 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "preview": "Returned the air fryer last week. When will I get my money back?",
+      "ticket_refs": [],
+      "category": "refund",
+      "route": "billing_review",
+      "flags": [],
+      "snapshot": null,
+      "draft": "Thank you for following up on your refund. Our billing team will check the return and payment status.",
+      "review_required": true
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "preview": "Hi, SR-40118, any update?",
+      "ticket_refs": [
+        "SR-40118"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-13 between 10:00-13:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "preview": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "ticket_refs": [
+        "SR-40093"
+      ],
+      "category": "technician_conduct",
+      "route": "operations_escalation",
+      "flags": [
+        "conduct",
+        "closed_ticket"
+      ],
+      "snapshot": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "draft": "Thank you for reporting this. We take your concern seriously and will refer it to our operations team for review.",
+      "review_required": true
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "preview": "Ticket SR-40160, when is the visit?",
+      "ticket_refs": [
+        "SR-40160"
+      ],
+      "category": "unresolved",
+      "route": "manual_review",
+      "flags": [
+        "ticket_not_found"
+      ],
+      "snapshot": null,
+      "draft": "Thank you for your message. Our team will review the request and check the details.",
+      "review_required": true
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "preview": "SR-40099 again. Is it tomorrow or not?",
+      "ticket_refs": [
+        "SR-40099"
+      ],
+      "category": "follow_up",
+      "route": "priority_review",
+      "flags": [
+        "repeat_ticket"
+      ],
+      "snapshot": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "draft": "We are sorry you have had to follow up. Our team will review the history and check the latest update.",
+      "review_required": true
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "preview": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "ticket_refs": [],
+      "category": "installation",
+      "route": "manual_review",
+      "flags": [],
+      "snapshot": null,
+      "draft": "Thank you for your installation inquiry. Our team will check the booking options for your appliance.",
+      "review_required": true
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "preview": "sr 40133 kab hoga please batao",
+      "ticket_refs": [
+        "SR-40133"
+      ],
+      "category": "service_status",
+      "route": "verify_then_review",
+      "flags": [],
+      "snapshot": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "draft": "The available record lists a visit on 2026-12-14 between 14:00-17:00. Please confirm the current appointment with our team before making arrangements.",
+      "review_required": true
+    }
+  ]
+}

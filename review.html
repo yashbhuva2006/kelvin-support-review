@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support inbox review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172435;font:15px/1.5 system-ui,sans-serif}
+header{background:#172b45;color:white;padding:22px 5%}h1,h2,p{margin:0 0 10px}header p{color:#cad9eb}
+main{max-width:1250px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(230px,34%) 1fr;gap:18px}
+section{background:white;border:1px solid #d8dfe8;border-radius:10px;padding:16px;min-width:0}
+button,select,textarea{font:inherit}button,select{cursor:pointer;border:1px solid #b7c5d5;border-radius:6px;padding:8px;background:white;color:inherit}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4285dc}
+.item{display:block;width:100%;text-align:left;margin:8px 0;padding:10px;overflow-wrap:anywhere}
+.active{border:2px solid #2366b0;background:#eef5ff}.muted{color:#526477;font-size:13px}
+.tag{display:inline-block;border-radius:12px;background:#e6edf5;padding:2px 9px;margin:3px 4px 3px 0;font-size:12px}
+.box{background:#f4f7fa;border-radius:7px;padding:12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;min-height:105px;border:1px solid #aab9c9;border-radius:6px;padding:10px}
+.primary{background:#185ba5;color:white;border-color:#185ba5}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}label{display:block;margin:10px 0}
+@media(max-width:700px){main{grid-template-columns:1fr}header{padding:16px}}
+</style>
+<header><h1>Support inbox review</h1><p id="summary"></p><button id="export">Export review decisions</button></header>
+<main>
+<section><h2>Inbox</h2><select id="filter" aria-label="Filter messages"><option value="all">All messages</option><option value="pending">Pending review</option><option value="approved">Approved draft</option><option value="routed">Handed off</option></select><div id="list"></div></section>
+<section id="detail" aria-live="polite"></section>
+</main>
+<script>
+const report = /*REPORT_DATA*/null;
+const messages = report.messages;
+const decisions = new Map(messages.map(m=>[m.id,{id:m.id,state:"pending",draft:m.draft,note:""}]));
+let selected = messages[0]?.id;
+const el = id=>document.getElementById(id);
+function node(tag, text, cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function list(){
+  const root=el("list");root.replaceChildren();
+  const counts={pending:0,approved:0,routed:0};
+  decisions.forEach(d=>counts[d.state]++);
+  el("summary").textContent=messages.length+" messages · "+counts.pending+" pending · "+counts.approved+" approved · "+counts.routed+" handed off | Snapshot "+report.exported_at;
+  for(const m of messages){
+    const d=decisions.get(m.id), f=el("filter").value;
+    if(f!=="all"&&d.state!==f)continue;
+    const b=node("button",undefined,"item"+(selected===m.id?" active":""));
+    b.append(node("strong",m.id+" · "+m.subject),node("div",m.route+" · "+d.state,"muted"));
+    b.onclick=()=>{selected=m.id;list();detail()};root.append(b);
+  }
+}
+function detail(){
+  const root=el("detail"),m=messages.find(x=>x.id===selected);root.replaceChildren();
+  if(!m){root.append(node("p","No messages."));return}
+  const d=decisions.get(m.id);
+  root.append(node("h2",m.id+" · "+m.subject),node("p",m.received+" · "+d.state,"muted"));
+  for(const s of [m.category,m.route,...m.flags])root.append(node("span",s,"tag"));
+  root.append(node("h3","Message preview"),node("div",m.preview,"box"));
+  root.append(node("h3","Ticket snapshot"),node("div",m.snapshot?JSON.stringify(m.snapshot,null,2):"No unique matching ticket.", "box"));
+  root.append(node("p","Snapshot only. Verify the recipient and current record before using any ticket details. Nothing is sent from this page.","muted"));
+  const draft=node("textarea");draft.value=d.draft||"";draft.disabled=!m.draft;
+  draft.oninput=()=>{d.draft=draft.value;d.state="pending";check.checked=false;approve.disabled=true;list()};
+  root.append(node("h3","Suggested reply"),draft);
+  const note=node("textarea");note.value=d.note;note.placeholder="Record the reason or handoff destination";
+  note.oninput=()=>{d.note=note.value};root.append(node("h3","Reviewer note"),note);
+  const label=node("label"),check=node("input");check.type="checkbox";
+  label.append(check,document.createTextNode(" I verified the recipient, current record and reply."));
+  root.append(label);
+  const actions=node("div",undefined,"actions");
+  const approve=node("button","Approve draft","primary");
+  const eligible=m.route==="verify_then_review"&&!!m.draft;
+  approve.disabled=true;check.disabled=!eligible;
+  check.onchange=()=>{approve.disabled=!eligible||!check.checked||!d.draft?.trim()};
+  approve.onclick=()=>{if(!check.checked||!eligible||!d.draft?.trim())return;d.state="approved";list();detail()};
+  const handoff=node("button","Record handoff");
+  handoff.onclick=()=>{if(!d.note.trim()){note.focus();note.placeholder="Enter the handoff destination or reason first";return}d.state="routed";list();detail()};
+  const reset=node("button","Reset decision");reset.onclick=()=>{d.state="pending";list();detail()};
+  actions.append(approve,handoff,reset);root.append(actions);
+  if(!eligible)root.append(node("p","This route requires a human handoff. Record where it was sent.","muted"));
+}
+el("filter").onchange=list;
+el("export").onclick=()=>{
+  const blob=new Blob([JSON.stringify({exported_at:report.exported_at,decisions:[...decisions.values()]},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="review-decisions.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+list();detail();
+</script>
+</html>
