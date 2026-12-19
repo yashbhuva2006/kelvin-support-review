@@ -18,8 +18,12 @@ class WorkspaceTests(unittest.TestCase):
         self.path = str(Path(self.tmp.name) / "test.sqlite3")
         self.env = patch.dict(os.environ, {"AI_ENABLED": "0", "OLLAMA_ENABLED": "0", "MAIL_SEND_ENABLED": "0"}, clear=False)
         self.env.start()
-        self.app = create_app({"TESTING": True, "DATABASE": self.path, "DEMO": True,
+        self.app = create_app({"TESTING": True, "DATABASE": self.path,
                                "PASSWORD": "test-password", "SECRET_KEY": "test-secret"})
+        with store.connect(self.path) as db:
+            ingest = self.app.extensions["ingest"]
+            ingest(db, "demo:test1", "test1@example.test", "Test request", "Please help.", "2026-01-01")
+            ingest(db, "demo:test2", "test2@example.test", "Safety test", "There is smoke.", "2026-01-02")
         self.client = self.app.test_client()
         self.client.get("/login")
         with self.client.session_transaction() as s:
@@ -39,7 +43,7 @@ class WorkspaceTests(unittest.TestCase):
         for url in ("/", "/inbox", "/inbox/1", "/tickets", "/knowledge", "/activity", "/settings"):
             self.assertEqual(self.client.get(url).status_code, 200, url)
         exported = self.client.get("/export").get_json()
-        self.assertEqual(len(exported), 24)
+        self.assertEqual(len(exported), 2)
         self.assertTrue(any(m["category"] == "safety" and m["priority"] == "urgent" for m in exported))
         self.assertEqual(self.client.post("/settings", data={"workspace": "Bad"}).status_code, 400)
         self.post("/settings", workspace="Acme Support")

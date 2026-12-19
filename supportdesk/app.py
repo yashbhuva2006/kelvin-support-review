@@ -48,7 +48,7 @@ def create_app(config=None):
                       SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                       SESSION_COOKIE_SECURE=production, MAX_CONTENT_LENGTH=2 * 1024 * 1024,
                       PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
-                      DEMO=not production and os.environ.get("SUPPORT_DEMO", "1") == "1")
+                      DEMO=not production and (password or "demo-pass") == "demo-pass")
     if config:
         app.config.update(config)
     path = app.config["DATABASE"]
@@ -100,23 +100,15 @@ def create_app(config=None):
           WHERE outbox.state='failed'""", (mid, sender, subject, draft, store.now(), origin))
 
     app.extensions["ingest"] = ingest
-    if app.config["DEMO"]:
-        with store.connect(path) as db:
-            if not db.execute("SELECT 1 FROM settings WHERE key='seeded'").fetchone():
-                sample = json.loads((ROOT / "data/sample.json").read_text(encoding="utf-8"))
-                tickets.load(db, sample["open_tickets_export"])
-                if not db.execute("SELECT 1 FROM knowledge LIMIT 1").fetchone():
-                    db.execute("""INSERT INTO knowledge(title,content,trigger,enabled,auto_reply)
-                      VALUES (?,?,?,1,0)""", (
-                        "Demo · Installation booking",
-                        "Thank you for your installation inquiry. Please use your service booking channel "
-                        "to request a visit with your appliance model and location.",
-                        sample["inbox"][22]["body"]))
-                for m in sample["inbox"]:
-                    ingest(db, "demo:" + m["id"], m["id"] + "@example.test",
-                           m["subject"], m["body"], m["received"])
-                store.save_setting(db, "seeded", "1")
-                store.audit(db, "system", "demo_seeded")
+    # Remove the retired bundled example from existing local workspaces.
+    with store.connect(path) as db:
+        if db.execute("SELECT 1 FROM settings WHERE key='seeded'").fetchone():
+            db.execute("DELETE FROM audit WHERE message_id IN (SELECT id FROM messages WHERE source_key LIKE 'demo:%')")
+            db.execute("DELETE FROM outbox WHERE message_id IN (SELECT id FROM messages WHERE source_key LIKE 'demo:%')")
+            db.execute("DELETE FROM messages WHERE source_key LIKE 'demo:%'")
+            db.execute("DELETE FROM knowledge WHERE title='Demo · Installation booking'")
+            db.execute("DELETE FROM audit WHERE action='demo_seeded'")
+            db.execute("DELETE FROM settings WHERE key='seeded'")
 
     @app.before_request
     def protect():

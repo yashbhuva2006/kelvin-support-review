@@ -9,7 +9,18 @@ from supportdesk.app import create_app
 from supportdesk.mail import drain_one, imap_ready, sync_inbox
 
 
+def load_local_mail():
+    path = Path(__file__).resolve().parent / "instance" / "mail.json"
+    if path.exists():
+        config = json.loads(path.read_text(encoding="utf-8-sig"))
+        for key, value in config.items():
+            if key in {"IMAP_HOST", "IMAP_PORT", "IMAP_USER", "IMAP_PASSWORD", "SMTP_HOST",
+                       "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM", "MAIL_SEND_ENABLED"}:
+                os.environ.setdefault(key, str(value))
+
+
 def main():
+    load_local_mail()
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command")
     worker = sub.add_parser("worker")

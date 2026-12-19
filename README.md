@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python run.py
 ~~~
 
-Open **http://127.0.0.1:5000** and sign in with **demo-pass**. The first run seeds 24 fictional emails, 13 service snapshots and a demo knowledge article. The database persists in `instance/support.sqlite3`. The default demo password is for localhost use only.
+Open **http://127.0.0.1:5000** and sign in with **demo-pass**. The workspace starts empty. The database persists in `instance/support.sqlite3`. The default password is for localhost use only.
 
 ## Explore the workflow
 
@@ -22,17 +22,15 @@ Open **http://127.0.0.1:5000** and sign in with **demo-pass**. The first run see
 5. **Activity & delivery** shows audit events and the outbox. Approve an edited draft, then queue delivery when SMTP is enabled. A worker performs delivery.
 6. **Settings** changes the workspace name and controls exact-match automatic replies. Integrations are configured on the server.
 
-The demo messages use fictional addresses and cannot be emailed. No email is sent in the default configuration.
-
-The [sample results](examples/demo-results.json) contain all 24 messages and 13 service snapshots from the local demo.
+No email is sent in the default configuration.
 
 ## Use your own data
 
-Set `SUPPORT_DEMO=0` before the first start and use a fresh database path via `SUPPORT_DB`. Each deployment has one workspace and its own database.
+Use a separate database path via `SUPPORT_DB` for each workspace. Each deployment has one workspace and its own database.
 
 Import UTF-8 CSV or JSON from Inbox. Each message needs `sender`, `subject`, `body` and `received`. JSON accepts a list or an object with an `inbox` list. Imports are limited to 500 messages and 2 MB. Identical sender, subject, body and received values deduplicate.
 
-Import service records under Service records. Supply a JSON list or an object with `tickets` and optional `exported_at`. The supplied client export format is supported. Each record accepts `ticket`, `product`, `status`, `visit_date`, `slot` and optional `customer_email`. Matching recognizes references such as `SR-40112` and `SR 40112`. An address match is a hint, not authentication. Snapshot data is never automatically sent.
+Import service records under Service records. Supply a JSON list or an object with `tickets` and optional `exported_at`. Each record accepts `ticket`, `product`, `status`, `visit_date`, `slot` and optional `customer_email`. Matching recognizes references such as `SR-40112` and `SR 40112`. An address match is a hint, not authentication. Snapshot data is never automatically sent.
 
 ## AI and integrations
 
@@ -57,7 +55,7 @@ Set environment variables in the process environment. The application does not l
 | `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | STARTTLS SMTP settings, port 587 by default |
 | `SUPPORT_SECRET`, `SUPPORT_PASSWORD` | Session signing secret and operator password |
 
-OpenAI receives the message text after best-effort masking and up to four relevant approved knowledge articles. Risk-flagged messages bypass the model. Output is schema-constrained, checked for valid citation IDs and routed for human review. A failed model request falls back to rules. Masking is incomplete, so obtain approval before transmitting real customer data. No live API call is made in the default demo or tests.
+OpenAI receives the message text after best-effort masking and up to four relevant approved knowledge articles. Risk-flagged messages bypass the model. Output is schema-constrained, checked for valid citation IDs and routed for human review. A failed model request falls back to rules. Masking is incomplete, so obtain approval before transmitting real customer data. No live API call is made in the default configuration or tests.
 
 The first IMAP sync skips existing mail unless backfill is enabled. Backfilled messages never auto-send. Subsequent syncs use UID and UIDVALIDITY cursors. A changed UIDVALIDITY stops sync for operator investigation. Invalid sender messages are skipped and audited. Automated/list mail and oversized bodies cannot auto-reply.
 

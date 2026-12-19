@@ -4,7 +4,6 @@ services:
     env_file: .env
     environment:
       SUPPORT_MODE: production
-      SUPPORT_DEMO: "0"
     ports:
       - "127.0.0.1:5000:5000"
     volumes:
@@ -20,7 +19,6 @@ services:
     env_file: .env
     environment:
       SUPPORT_MODE: production
-      SUPPORT_DEMO: "0"
     command: ["python", "run.py", "worker"]
     volumes:
       - workspace:/data
