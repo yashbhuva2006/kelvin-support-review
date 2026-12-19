@@ -8,12 +8,12 @@
 <form method="post" class="stack">
   {{ csrf_field() }}
   <label>Workspace name<input name="workspace" value="{{ workspace }}" maxlength="80" required></label>
-  <label class="check"><input name="auto_reply" type="checkbox" {% if auto %}checked{% endif %}> Enable exact-match automatic replies</label>
-  <p class="hint">Requires live IMAP and SMTP configuration. Only enabled, explicitly approved FAQ answers can be queued. Risk flags block automatic replies.</p>
+  <label class="check"><input name="auto_reply" type="checkbox" {% if auto %}checked{% endif %}> Enable automatic replies</label>
+  <p class="hint">Requires IMAP and SMTP. Routine messages receive an automatic acknowledgement, or an approved FAQ answer when matched. Sensitive and transactional requests remain in review.</p>
   <button class="primary">Save settings</button>
 </form></section>
 <section class="card"><h2>Integration status</h2><p class="muted">Credentials are managed on the server and never displayed here.</p>
-  {% for label,ready in [('OpenAI drafting',ai_on),('IMAP inbox',imap_on),('SMTP delivery',smtp_on)] %}
+  {% for label,ready in [('AI drafting',ai_on),('IMAP inbox',imap_on),('SMTP delivery',smtp_on)] %}
   <div class="statrow"><span>{{ label }}</span><span class="badge {{ 'sent' if ready else 'closed' }}">{{ 'Configured' if ready else 'Off' }}</span></div>
   {% endfor %}
   <p class="hint">Run the worker to sync mail and deliver queued replies. See the README for environment variables and deployment guidance.</p>

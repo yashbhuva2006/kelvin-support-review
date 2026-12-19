@@ -98,6 +98,9 @@ class WorkspaceTests(unittest.TestCase):
                       "content": "See our published opening hours.", "title": "Hours"}]
         self.assertIsNone(auto_answer("When are you open? My password leaked", "Help", knowledge))
         self.assertIsNone(auto_answer("When are you open?", "Smoke", knowledge))
+        self.assertEqual(auto_answer("Hello there", "Hello", []),
+                         "Thank you for contacting us. We have received your message.")
+        self.assertIsNone(auto_answer("Please refund my payment", "Refund", []))
         self.assertEqual(auto_answer("When are you open?", "Hours", knowledge), knowledge[0]["content"])
         with store.connect(self.path) as db:
             db.execute("INSERT INTO knowledge(title,content,trigger,enabled,auto_reply) VALUES (?,?,?,?,?)",

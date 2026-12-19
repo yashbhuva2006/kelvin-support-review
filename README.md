@@ -67,7 +67,7 @@ python run.py worker
 
 Use `python run.py worker --once` for one sync/delivery cycle. SMTP delivery uses an outbox. A failed or interrupted SMTP attempt becomes uncertain and is never blindly retried. Check the provider and stop any active sender before reconciling it in Activity. Confirmed failures can be reopened for review.
 
-Automatic replies require IMAP, SMTP, the workspace toggle and an explicitly approved FAQ whose normalized trigger exactly matches the incoming body. Risk keywords and ticket references block automatic replies. A per-recipient limit allows at most one automatic message per day. The worker rechecks the current policy before sending. AI-generated text is never auto-sent.
+Automatic replies require IMAP, SMTP and the workspace toggle. Routine messages receive a neutral acknowledgement, or an approved FAQ answer when its trigger matches. Sensitive, transactional and ticket-specific requests stay in review. A per-recipient limit allows at most one automatic message per day. The worker rechecks the policy before sending. AI-generated text is never auto-sent.
 
 ## Deployment
 

@@ -171,9 +171,15 @@ def analyze(subject, body, knowledge, ai_enabled=False, local_allowed=True):
 
 
 def auto_answer(body, subject, knowledge):
-    """Only an explicitly approved, exact-match FAQ can ever be auto-sent."""
-    if risk(subject + "\n" + body) or re.search(r"\b[A-Z]{2,8}[- ]\d{3,12}\b", subject + "\n" + body, re.I):
+    """Return approved public answers or a neutral acknowledgement for routine mail."""
+    text = subject + "\n" + body
+    if (not body.strip() or risk(text)
+            or re.search(r"\b[A-Z]{2,8}[- ]\d{3,12}\b", text, re.I)
+            or re.search(r"\b(refund|cancel|payment|invoice|charged|billing|urgent|account|password|"
+                         r"partnership|supplier|lawsuit|fraud)\b", text, re.I)):
         return None
     matches = [k for k in knowledge if k["enabled"] and k["auto_reply"] and k["trigger"]
                and normalize(k["trigger"]) == normalize(body)]
-    return matches[0]["content"] if len(matches) == 1 else None
+    if len(matches) > 1:
+        return None
+    return matches[0]["content"] if matches else "Thank you for contacting us. We have received your message."

@@ -86,7 +86,7 @@ def create_app(config=None):
                 queue(db, mid, sender, subject, answer, "auto")
                 db.execute("UPDATE messages SET status='queued',draft=?,version=version+1 WHERE id=?",
                            (answer, mid))
-                store.audit(db, "policy", "auto_queued", mid, "Exact approved FAQ")
+                store.audit(db, "policy", "auto_queued", mid, "Automatic reply policy")
         return True
 
     def queue(db, mid, sender, subject, draft, origin="manual"):
