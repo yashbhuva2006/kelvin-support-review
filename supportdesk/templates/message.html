@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field, badge with context %}
+{% block title %}Message #{{ m.id }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('inbox') }}">← Back to inbox</a>
+<div class="pagehead"><div><p class="eyebrow">MESSAGE #{{ m.id }}</p><h1>{{ m.subject }}</h1><p class="muted">From {{ m.sender }} · {{ m.received }}</p></div></div>
+<div class="badges spread">{{ badge(m.priority) }}{{ badge(m.status) }}<span class="chip">{{ m.category }}</span><span class="chip">Source: {{ m.engine }}</span></div>
+<div class="detail-grid">
+  <div>
+    <section class="card"><h2>Customer message</h2><div class="message-text">{{ m.body }}</div></section>
+    <section class="card"><div class="sectionhead"><h2>Service snapshot</h2><a href="{{ url_for('ticket_list') }}">Records →</a></div>
+      {% if ticket %}
+      <div class="statrow"><strong>{{ ticket.ref }}</strong><span>{{ ticket.status|replace('_',' ') }}</span></div>
+      <p>{{ ticket.product }} · {{ ticket.visit_date or 'No date' }} · {{ ticket.slot or 'No slot' }}</p>
+      <p class="hint">Exported {{ ticket.exported_at }}. {{ 'Sender address matches the record.' if ticket.customer_email and ticket.customer_email == m.sender|lower else 'Customer ownership is unverified.' }} Verify against the live system.</p>
+      {% else %}<p class="muted">No unique matching service record in the imported snapshots.</p>{% endif %}
+    </section>
+    <section class="card"><h2>Routing rationale</h2><p>{{ m.rationale }}</p>
+      {% if knowledge %}<h3>Referenced knowledge</h3>{% for k in knowledge %}<div class="source"><strong>{{ k.title }}</strong><p>{{ k.content }}</p></div>{% endfor %}{% endif %}
+    </section>
+  </div>
+  <section class="card"><h2>Reply workspace</h2>
+  {% if m.status in ['review','approved'] %}
+    <p class="muted">Check the customer, facts and policy before approving. Delivery requires a configured SMTP worker.</p>
+    <form method="post" class="stack">
+      {{ csrf_field() }}<input type="hidden" name="version" value="{{ m.version }}">
+      <label>Suggested reply<textarea name="draft" rows="9" maxlength="4000" required>{{ m.draft }}</textarea></label>
+      <label class="check"><input type="checkbox" name="verified" value="yes"> I verified the recipient, facts and reply.</label>
+      <div class="actions">
+        <button name="action" value="save">Save draft</button>
+        <button name="action" value="regenerate" formnovalidate>Regenerate draft</button>
+        <button name="action" value="approve" class="primary">Approve</button>
+        <button name="action" value="queue" {% if m.status != 'approved' or not smtp_on %}disabled{% endif %}>Queue delivery</button>
+        <button name="action" value="close" formnovalidate>Close without reply</button>
+      </div>
+    </form>
+    <form method="post" class="stack">
+      {{ csrf_field() }}<input type="hidden" name="version" value="{{ m.version }}">
+      <label>Escalation destination or reason<input name="destination" maxlength="200" required placeholder="e.g. Product safety team"></label>
+      <button name="action" value="escalate">Record escalation</button>
+    </form>
+  {% else %}<p class="muted">This message is {{ m.status }}. Its reply is locked.</p><div class="message-text">{{ m.draft }}</div>
+    {% if m.status in ['failed','escalated','closed'] %}<form method="post" class="stack">{{ csrf_field() }}<input type="hidden" name="version" value="{{ m.version }}"><button name="action" value="reopen">Reopen for review</button></form>{% endif %}
+  {% endif %}
+  </section>
+</div>
+<section class="card"><h2>Message history</h2>{% for e in events %}<div class="statrow"><span>{{ e.action|replace('_',' ') }}{% if e.detail %} · {{ e.detail }}{% endif %}</span><small>{{ e.at }}</small></div>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field, badge with context %}
+{% block title %}Activity & delivery{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">AUDIT TRAIL</p><h1>Activity & delivery</h1><p class="muted">Inspect delivery state and recent operator actions.</p></div></div>
+<section class="card"><h2>Outbox</h2>
+{% for o in outbox %}<div class="outbox-row">
+  <a href="{{ url_for('message',mid=o.message_id) }}">Message #{{ o.message_id }}</a> {{ badge(o.state) }} <small>{{ o.updated }}</small>
+  {% if o.state in ['uncertain','sending'] %}
+  <form method="post" action="{{ url_for('resolve',oid=o.id) }}" class="stack">
+    {{ csrf_field() }}<p class="hint">Check the mail provider before resolving. A sending worker may still be active.</p>
+    <label class="check"><input type="checkbox" name="confirmed" value="yes" required> I checked delivery with the provider and stopped any active sender.</label>
+    <div class="actions"><button name="state" value="sent">Confirm sent</button><button name="state" value="failed">Confirm failed</button></div>
+  </form>{% endif %}
+</div>{% else %}<p class="empty">No deliveries queued yet.</p>{% endfor %}
+</section>
+<section class="card"><h2>Recent audit events</h2>
+<div class="tablewrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>Message</th></tr></thead><tbody>
+{% for e in events %}<tr><td>{{ e.at }}</td><td>{{ e.actor }}</td><td>{{ e.action|replace('_',' ') }}</td><td>{% if e.message_id %}<a href="{{ url_for('message',mid=e.message_id) }}">#{{ e.message_id }}</a>{% else %}—{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

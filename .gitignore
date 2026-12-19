@@ -3,4 +3,9 @@ __pycache__/
 client-inbox.json
 .env
 .env.*
+!.env.example
 dist/
+instance/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

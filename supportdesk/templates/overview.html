@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import badge %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">OPERATIONS</p><h1>Workspace overview</h1><p class="muted">Monitor incoming requests, review work and delivery.</p></div><a class="button primary" href="{{ url_for('inbox') }}">Open inbox →</a></div>
+<div class="metrics">
+  {% for label,n,sub in [('Total messages',counts.values()|sum,'All statuses'),('Needs review',counts.get('review',0),'Awaiting an operator'),('Approved',counts.get('approved',0),'Ready for delivery'),('Delivered',counts.get('sent',0),'Confirmed by SMTP')] %}
+  <div class="card metric"><span>{{ label }}</span><strong>{{ n }}</strong><small>{{ sub }}</small></div>
+  {% endfor %}
+</div>
+<div class="columns">
+  <section class="card"><div class="sectionhead"><h2>Review priorities</h2><a href="{{ url_for('inbox',status='review') }}">View queue →</a></div>
+    {% for m in priorities %}<a class="rowlink" href="{{ url_for('message',mid=m.id) }}"><div><strong>{{ m.subject }}</strong><small>{{ m.category }} · #{{ m.id }}</small></div>{{ badge(m.priority) }}</a>
+    {% else %}<p class="empty">No messages awaiting review.</p>{% endfor %}
+  </section>
+  <section class="card"><h2>Request mix</h2>
+    {% for c in categories %}<div class="statrow"><span>{{ c.category|capitalize }}</span><strong>{{ c.n }}</strong></div>
+    {% else %}<p class="empty">Import messages to see the request mix.</p>{% endfor %}
+  </section>
+</div>
+<section class="card"><div class="sectionhead"><h2>Recent activity</h2><a href="{{ url_for('activity') }}">View log →</a></div>
+{% for e in activity %}<div class="statrow"><span>{{ e.action|replace('_',' ') }}</span><small>{{ e.at }}</small></div>{% endfor %}
+</section>
+{% endblock %}

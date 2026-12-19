@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field, badge with context %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">WORK QUEUE</p><h1>Inbox</h1><p class="muted">Search, review and route incoming support messages.</p></div><a class="button" href="{{ url_for('export') }}">Export messages</a></div>
+<section class="card">
+  <form class="filterbar" method="get">
+    <label class="grow">Search<input name="q" value="{{ q }}" placeholder="Subject, sender or message"></label>
+    <label>Status<select name="status"><option value="">All statuses</option>
+    {% for s in ['review','approved','escalated','queued','sending','sent','uncertain','closed','failed'] %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+    <button class="primary">Filter</button>
+  </form>
+  <div class="tablewrap"><table><thead><tr><th>Message</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+  {% for m in items %}<tr><td><a class="subject" href="{{ url_for('message',mid=m.id) }}">{{ m.subject }}</a><small>{{ m.sender }} · #{{ m.id }}</small></td><td>{{ m.category }}</td><td>{{ badge(m.priority) }}</td><td>{{ badge(m.status) }}</td></tr>
+  {% else %}<tr><td colspan="4" class="empty">No matching messages.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="pager"><span>{{ total }} messages · Page {{ page }} of {{ pages }}</span><div>
+    {% if page > 1 %}<a href="{{ url_for('inbox',page=page-1,status=status,q=q) }}">← Previous</a>{% endif %}
+    {% if page < pages %}<a href="{{ url_for('inbox',page=page+1,status=status,q=q) }}">Next →</a>{% endif %}
+  </div></div>
+</section>
+<div class="columns">
+  <section class="card"><h2>Import messages</h2><p class="muted">Upload UTF-8 CSV or JSON with sender, subject, body and received fields. Maximum 500 messages.</p>
+    <form method="post" action="{{ url_for('import_messages') }}" enctype="multipart/form-data" class="stack">
+      {{ csrf_field() }}<input type="file" name="file" accept=".csv,.json" required><button>Import file</button>
+    </form>
+  </section>
+  <section class="card"><h2>Mailbox sync</h2><p class="muted">{{ 'Pull new messages from the configured IMAP inbox.' if imap_on else 'Configure IMAP on the server to connect a live inbox.' }}</p>
+    <form method="post" action="{{ url_for('sync') }}">{{ csrf_field() }}<button {% if not imap_on %}disabled{% endif %}>Sync inbox</button></form>
+  </section>
+</div>
+{% endblock %}

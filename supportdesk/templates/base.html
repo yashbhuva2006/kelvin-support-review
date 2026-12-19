@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Workspace{% endblock %} · {{ workspace }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+{% if session.get('authenticated') %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">S</span><div><strong>{{ workspace }}</strong><small>Support intelligence</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      {% for endpoint,label,icon in [('overview','Overview','◫'),('inbox','Inbox','▤'),('ticket_list','Service records','▧'),('knowledge','Knowledge base','◇'),('activity','Activity & delivery','↗'),('settings','Settings','⚙')] %}
+      <a class="navlink {% if request.endpoint == endpoint or (endpoint == 'inbox' and request.endpoint == 'message') %}selected{% endif %}" href="{{ url_for(endpoint) }}">
+        <span class="navicon" aria-hidden="true">{{ icon }}</span>{{ label }}
+        {% if endpoint == 'inbox' and pending_count %}<span class="navcount">{{ pending_count }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-bottom"><span class="dot"></span> Operator session
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="linkbutton">Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><span>Operations console</span><div class="badges">
+      {% if demo %}<span class="chip">Demo workspace</span>{% endif %}
+      <span class="chip {% if ai_on %}good{% endif %}">AI {{ 'enabled' if ai_on else 'off' }}</span>
+    </div></div>
+    <div class="content">
+{% else %}
+<main class="login-wrap">
+{% endif %}
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="notice {{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+{% if session.get('authenticated') %}
+    </div>
+  </main>
+</div>
+{% else %}
+</main>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field with context %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">CONFIGURATION</p><h1>Workspace settings</h1><p class="muted">Manage workspace identity and automatic reply policy.</p></div></div>
+<div class="detail-grid">
+<section class="card"><h2>Workspace</h2>
+<form method="post" class="stack">
+  {{ csrf_field() }}
+  <label>Workspace name<input name="workspace" value="{{ workspace }}" maxlength="80" required></label>
+  <label class="check"><input name="auto_reply" type="checkbox" {% if auto %}checked{% endif %}> Enable exact-match automatic replies</label>
+  <p class="hint">Requires live IMAP and SMTP configuration. Only enabled, explicitly approved FAQ answers can be queued. Risk flags block automatic replies.</p>
+  <button class="primary">Save settings</button>
+</form></section>
+<section class="card"><h2>Integration status</h2><p class="muted">Credentials are managed on the server and never displayed here.</p>
+  {% for label,ready in [('OpenAI drafting',ai_on),('IMAP inbox',imap_on),('SMTP delivery',smtp_on)] %}
+  <div class="statrow"><span>{{ label }}</span><span class="badge {{ 'sent' if ready else 'closed' }}">{{ 'Configured' if ready else 'Off' }}</span></div>
+  {% endfor %}
+  <p class="hint">Run the worker to sync mail and deliver queued replies. See the README for environment variables and deployment guidance.</p>
+</section>
+</div>
+{% endblock %}

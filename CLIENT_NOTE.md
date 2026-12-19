@@ -1,13 +1,11 @@
-# Kelvin Home Appliances | Support review pilot
+# Support Intelligence Workspace
 
 Dear Customer Operations team,
 
-I’ve prepared a review queue for the 24 supplied emails. It shows a suggested reply where appropriate, the matching service record at export, and the next action for your team. You can edit and approve eligible drafts, log handoffs and export the review decisions. The tool sends no email and changes no service records.
+The workspace brings your inbox, service snapshots, approved answers and delivery history into one review process. Operators can inspect a message, verify its service record, edit a draft and approve it for delivery. The local demo contains the 24 supplied emails and 13 service records.
 
-Eight messages have a unique scheduled or pending-part record suitable for verification. Fifteen need specialist or manual handling, and one is a sales pitch that needs no support reply. The sample also includes a burning-smell report, an identity number in a warranty email and a technician conduct allegation. The service export was taken at 07:00, before these emails arrived. It cannot confirm a technician’s location or whether a visit has since changed.
+For the first rollout, I recommend supervised replies. The sample includes a safety concern, an identity number, a conduct allegation, a supplier invoice and a sales pitch. The service export predates the emails and cannot verify a customer's identity or current appointment.
 
-For Monday, I recommend a supervised pilot. Please route safety reports urgently to your safety team, restrict access to identity documents, and send conduct allegations to operations. Billing and service teams should verify refunds and cancellations before any commitment is made. I would hold automatic replies to every sender and avoid sending the full export to a model. A ticket number alone does not establish who may receive its details.
+Before launch, connect a test mailbox and SMTP account, confirm escalation owners, and review your approved answers. Enable automatic replies only for explicitly approved public FAQs with exact matching. Sensitive or ticket-specific requests remain in review. The workspace never automatically sends model-generated text.
 
-Next, I’d connect a read-only lookup scoped to the verified customer, agree on escalation owners and response times, and review a small pilot together. We should track incorrect matches, missed escalations, edits and review time before enabling automatic replies for a narrow, proven set of requests. At 1,800 emails a week, review time and backlog will help determine staffing.
-
-The first change I’d make is that live, authorized lookup. It would give reviewers current facts and reduce the risk of disclosing another customer’s information.
+Next, I would connect an identity-scoped live service lookup. We can then measure incorrect matches, missed escalations, reviewer edits and handling time before expanding automation. At 1,800 emails a week, those measurements will help determine staffing and rollout capacity.

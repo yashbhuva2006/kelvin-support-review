@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field with context %}
+{% block title %}Service records{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">SERVICE DATA</p><h1>Service records</h1><p class="muted">Imported snapshots support message matching. They do not establish live status or identity.</p></div></div>
+<section class="card"><h2>Import a ticket export</h2><p class="muted">Upload JSON containing a tickets array with ticket, product, status, visit_date, slot and optional customer_email. Existing references are updated.</p>
+<form class="filterbar" method="post" enctype="multipart/form-data">{{ csrf_field() }}<input class="grow" type="file" name="file" accept=".json" required><button class="primary">Import records</button></form></section>
+<section class="card"><h2>Latest stored records</h2><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Product</th><th>Status</th><th>Visit</th><th>Exported</th></tr></thead><tbody>
+{% for t in items %}<tr><td>{{ t.ref }}</td><td>{{ t.product }}</td><td>{{ t.status }}</td><td>{{ t.visit_date }} {{ t.slot }}</td><td>{{ t.exported_at }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No service records imported.</td></tr>{% endfor %}
+</tbody></table></div><p class="hint">Showing up to 500 records. Refresh snapshots before relying on visit details.</p></section>
+{% endblock %}

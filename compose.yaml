@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      SUPPORT_MODE: production
+      SUPPORT_DEMO: "0"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - workspace:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      SUPPORT_MODE: production
+      SUPPORT_DEMO: "0"
+    command: ["python", "run.py", "worker"]
+    volumes:
+      - workspace:/data
+    restart: unless-stopped
+volumes:
+  workspace:

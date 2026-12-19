@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf_field with context %}
+{% block title %}Knowledge base{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">APPROVED ANSWERS</p><h1>Knowledge base</h1><p class="muted">Maintain the source material used for drafting and exact-match replies.</p></div></div>
+<div class="detail-grid">
+  <section class="card"><h2>Articles</h2>
+  {% for k in items %}<a class="rowlink" href="{{ url_for('knowledge',edit=k.id) }}"><div><strong>{{ k.title }}</strong><small>{{ 'Enabled' if k.enabled else 'Disabled' }} · {{ 'Auto-reply approved' if k.auto_reply else 'Drafting only' }}</small></div><span>→</span></a>
+  {% else %}<p class="empty">No articles yet. Add an approved answer to get started.</p>{% endfor %}
+  </section>
+  <section class="card"><h2>{{ 'Edit article' if edit else 'New article' }}</h2>
+    <form method="post" class="stack">
+      {{ csrf_field() }}<input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+      <label>Title<input name="title" maxlength="150" value="{{ edit.title if edit else '' }}" required></label>
+      <label>Approved answer<textarea name="content" rows="7" maxlength="3000" required>{{ edit.content if edit else '' }}</textarea></label>
+      <label>Exact incoming message (optional)<textarea name="trigger" rows="3" maxlength="500">{{ edit.trigger if edit else '' }}</textarea></label>
+      <label class="check"><input type="checkbox" name="enabled" {% if not edit or edit.enabled %}checked{% endif %}> Enable article</label>
+      <label class="check"><input type="checkbox" name="auto_reply" {% if edit and edit.auto_reply %}checked{% endif %}> Approve this answer for exact-match automatic replies</label>
+      <p class="hint">Only use public, non-personal information in automatic answers. The workspace setting must also be enabled.</p>
+      <div class="actions"><button class="primary">Save article</button>{% if edit %}<a class="button" href="{{ url_for('knowledge') }}">New article</a>{% endif %}</div>
+    </form>
+  </section>
+</div>
+{% endblock %}
