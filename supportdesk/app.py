@@ -13,7 +13,7 @@ from flask import Flask, Response, abort, flash, redirect, render_template, requ
 
 from . import db as store
 from . import tickets
-from .engine import analyze, auto_answer
+from .engine import analyze, auto_answer, local_enabled
 from .mail import address, imap_ready, smtp_ready, sync_inbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +58,8 @@ def create_app(config=None):
         if db.execute("SELECT 1 FROM messages WHERE source_key=?", (key,)).fetchone():
             return False
         knowledge = store.rows(db, "SELECT * FROM knowledge WHERE enabled=1")
-        result = analyze(subject, body, knowledge, os.environ.get("AI_ENABLED") == "1" and not key.startswith("demo:"))
+        result = analyze(subject, body, knowledge, os.environ.get("AI_ENABLED") == "1" and not key.startswith("demo:"),
+                         local_allowed=not key.startswith("demo:"))
         ticket = tickets.match(db, subject, body, sender)
         if result["category"] in ("service", "general"):
             suggestion = tickets.suggestion(ticket, sender)
@@ -147,7 +148,7 @@ def create_app(config=None):
             name = store.setting(db, "workspace")
             pending = db.execute("SELECT count(*) FROM messages WHERE status='review'").fetchone()[0]
         return {"workspace": name, "pending_count": pending, "csrf": session.get("csrf", ""),
-                "demo": app.config["DEMO"], "ai_on": os.environ.get("AI_ENABLED") == "1" and bool(os.environ.get("OPENAI_API_KEY")),
+                "demo": app.config["DEMO"], "ai_on": local_enabled() or (os.environ.get("AI_ENABLED") == "1" and bool(os.environ.get("OPENAI_API_KEY"))),
                 "imap_on": imap_ready(), "smtp_on": smtp_ready()}
 
     @app.get("/health")

@@ -36,6 +36,14 @@ Import service records under Service records. Supply a JSON list or an object wi
 
 ## AI and integrations
 
+### Free local AI with Ollama
+
+Install Ollama and pull a local model with `ollama pull qwen2.5:0.5b`.
+Start Ollama with `ollama serve` if its desktop application is not running.
+Set `OLLAMA_ENABLED=1` and optionally `OLLAMA_MODEL=qwen2.5:0.5b` in the environment before starting the workspace. No API key is needed.
+Alternatively, create `instance/ollama.json` containing `{"enabled":true,"model":"qwen2.5:0.5b"}` for a persistent local setup.
+The server calls the local Ollama chat endpoint at `127.0.0.1:11434`. Open a message and select **Regenerate draft** to try it. Policy and exact-FAQ matches bypass the model. Small models need careful review. If Ollama is unavailable, the engine falls back to rules.
+
 Set environment variables in the process environment. The application does not load `.env` automatically. Docker Compose loads it through `env_file`.
 
 | Variable | Purpose |

@@ -16,7 +16,7 @@ class WorkspaceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = str(Path(self.tmp.name) / "test.sqlite3")
-        self.env = patch.dict(os.environ, {"AI_ENABLED": "0", "MAIL_SEND_ENABLED": "0"}, clear=False)
+        self.env = patch.dict(os.environ, {"AI_ENABLED": "0", "OLLAMA_ENABLED": "0", "MAIL_SEND_ENABLED": "0"}, clear=False)
         self.env.start()
         self.app = create_app({"TESTING": True, "DATABASE": self.path, "DEMO": True,
                                "PASSWORD": "test-password", "SECRET_KEY": "test-secret"})
